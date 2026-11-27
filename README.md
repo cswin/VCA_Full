@@ -289,7 +289,7 @@ Override checkpoint at submit time if needed:
 MODEL_PTH=/abs/path/to/model.pth sbatch inference/infer.sh
 ```
 
-Outputs a CSV with columns: `Image Name`, `Predicted Valence`, `Predicted Arousal`.
+Outputs a CSV with columns: `Image Name`, `Predicted Arousal`, `Predicted Valence` (with CSV labels, `Actual Arousal` and `Actual Valence` are added).
 - Without CSV labels: `inference_results.csv`
 - With CSV labels: `test_results.csv` (includes actual values and metrics)
 

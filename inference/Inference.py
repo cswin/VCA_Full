@@ -168,18 +168,19 @@ def load_model(model_path, model, device):
 def save_results_to_csv(image_names, actual_vals, predicted_vals, args, data_type='test'):
     if actual_vals is None:
         # Inference-only mode (no ground-truth labels)
+        # Index 0 = arousal, index 1 = valence (matches training and the label CSV)
         results_df = pd.DataFrame({
             'Image Name': image_names,
-            'Predicted Valence': predicted_vals[0],
-            'Predicted Arousal': predicted_vals[1] if len(predicted_vals) > 1 else np.nan
+            'Predicted Arousal': predicted_vals[0],
+            'Predicted Valence': predicted_vals[1],
         })
     else:
         results_df = pd.DataFrame({
             'Image Name': image_names,
-            'Actual Valence': actual_vals[0],
-            'Predicted Valence': predicted_vals[0],
-            'Actual Arousal': actual_vals[1] if len(actual_vals) > 1 else np.nan,
-            'Predicted Arousal': predicted_vals[1] if len(predicted_vals) > 1 else np.nan
+            'Actual Arousal': actual_vals[0],
+            'Predicted Arousal': predicted_vals[0],
+            'Actual Valence': actual_vals[1],
+            'Predicted Valence': predicted_vals[1],
         })
     results_df.to_csv(os.path.join(args.resultfolder, f'{data_type}_results.csv'), index=False)
 
